@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>С Новым годом милашка!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="aurora"></div>
+  <div class="bg-overlay"></div>
+  <div class="greetings-rain" id="greetingsRain" aria-hidden="true"></div>
+  <canvas id="snow-canvas"></canvas>
+
+  <button type="button" class="snow-toggle has-snow" id="snowToggle">
+    <span class="btn-label">❄️ Снег: вкл</span>
+  </button>
+
+  <section class="story-card" aria-label="Интерактивные итоги года">
+    <div class="story-progress" id="storyProgress">
+      <span class="progress-seg active"></span>
+      <span class="progress-seg"></span>
+      <span class="progress-seg"></span>
+    </div>
+
+    <div class="story-slide active" data-slide="0">
+      <div class="slide-emoji">✨</div>
+      <h2 class="slide-title">Итоги 2026</h2>
+      <p class="slide-text">
+        Листай дальше.
+      </p>
+    </div>
+
+    <div class="story-slide" data-slide="1">
+      <div class="slide-emoji">📅</div>
+      <h2 class="slide-title">9 мая 2026</h2>
+      <p class="slide-text">
+        Дата нашего знакомства.
+      </p>
+    </div>
+
+    <div class="story-slide" data-slide="2">
+      <div class="slide-emoji">⏳</div>
+      <h2 class="slide-title">Мы уже знакомы</h2>
+      <div class="mini-stats">
+        <div class="mini-stat">
+          <span class="recap-num" id="daysTogether">0</span>
+          <span class="recap-label">дней</span>
+        </div>
+        <div class="mini-stat">
+          <span class="recap-num" id="hoursTogether">0</span>
+          <span class="recap-label">часов</span>
+        </div>
+        <div class="mini-stat">
+          <span class="recap-num" id="weeksTogether">0</span>
+          <span class="recap-label">недель</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-nav">
+      <button type="button" class="nav-btn ghost" id="prevSlideBtn" disabled>← Назад</button>
+      <button type="button" class="nav-btn primary" id="nextSlideBtn">Дальше →</button>
+    </div>
+  </section>
+
+  <div class="ground-drifts" aria-hidden="true">
+    <svg class="drift-layer drift-back" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="driftBackGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.8" />
+          <stop offset="100%" stop-color="#334155" stop-opacity="0.95" />
+        </linearGradient>
+      </defs>
+      <path d="M0,115 C190,40 340,155 560,95 C790,32 960,150 1190,82 C1310,48 1390,72 1440,95 L1440,220 L0,220 Z" fill="url(#driftBackGrad)" />
+    </svg>
+
+    <svg class="drift-layer drift-mid" viewBox="0 0 1440 190" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="driftMidGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e2e8f0" />
+          <stop offset="100%" stop-color="#64748b" />
+        </linearGradient>
+      </defs>
+      <path d="M0,90 C220,140 420,40 690,105 C950,165 1160,35 1440,95 L1440,190 L0,190 Z" fill="url(#driftMidGrad)" />
+    </svg>
+
+    <svg class="drift-layer drift-front" viewBox="0 0 1440 150" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="driftFrontGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="60%" stop-color="#e2e8f0" />
+          <stop offset="100%" stop-color="#94a3b8" />
+        </linearGradient>
+      </defs>
+      <path d="M0,78 C160,30 330,118 540,72 C760,24 980,122 1210,64 C1320,36 1395,58 1440,74 L1440,150 L0,150 Z" fill="url(#driftFrontGrad)" />
+    </svg>
+  </div>
+
+  <div class="finale-overlay" id="finaleOverlay" hidden>
+    <div class="waterfall-layer" id="waterfallLayer" aria-hidden="true"></div>
+    <div class="finale-message" id="finaleMessage">
+      <div class="finale-emoji">✨🎄✨</div>
+      <h1 class="finale-title">С Новым 2027 годом!</h1>
+      <p class="finale-sub">Пусть он будет ярким, тёплым и незабываемым.</p>
+      <button type="button" class="nav-btn primary finale-restart" id="restartFromFinaleBtn">
+        Сначала ↻
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
